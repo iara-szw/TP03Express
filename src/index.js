@@ -148,7 +148,7 @@ app.get("/alumnos/:dni", (req, res) => {
 app.post("/alumnos", (req, res) => {
   const { username, dni, edad } = req.body || {};
   let encontrado=false;
-  if (!username || !dni || edad === undefined) {
+  if (!username || !dni || edad === undefined || !edad) {
     return res.status(400).send("Datos incompletos");
   }
   if( encontrado = alumnosArray.find(a => a.dni === dni)){
